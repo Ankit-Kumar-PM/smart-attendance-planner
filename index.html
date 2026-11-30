@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Attendance Planner & Danger Radar</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  
+   <nav class="top-nav">
+    <span class="nav-course">2026CSAE100 · Computational Thinking &amp; Programming</span>
+    <a href="report.html" class="nav-btn">📄 Project Report &amp; Team →</a>
+  </nav>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="badge">BENNETT UNIVERSITY</div>
+    <h1>Smart Attendance Planner &amp; Danger Radar</h1>
+    <p>Track overall standing, test holiday dates, and monitor subject-wise risk</p>
+  </header>
+
+  <!-- Main Dashboard -->
+  <main class="dashboard">
+    <!-- Left Column: Inputs -->
+    <div class="column">
+      <div id="errorBanner" class="error-banner"></div>
+
+      <!-- Overall Attendance Card -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">📊 Overall Attendance</div>
+          <div class="quick-actions">
+            <button type="button" class="btn-pill btn-attended" onclick="quickCheckIn(1, 1)">+1 Attended</button>
+            <button type="button" class="btn-pill btn-missed" onclick="quickCheckIn(0, 1)">+1 Missed</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="attended">Classes Attended</label>
+            <input type="number" id="attended" min="0" value="17" />
+          </div>
+          <div class="form-group">
+            <label for="conducted">Classes Conducted</label>
+            <input type="number" id="conducted" min="1" value="28" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="target">Target Attendance (%)</label>
+          <input type="number" id="target" min="1" max="100" step="0.1" value="75.0" />
+        </div>
+      </section>
+
+      <!-- Weekly Timetable & Holiday Dates Card -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">📅 Weekly Timetable &amp; Holiday Dates</div>
+        </div>
+
+        <div class="days-grid">
+          <div class="day-box">
+            <span>MON</span>
+            <input type="number" id="mon" min="0" max="15" value="6" />
+          </div>
+          <div class="day-box">
+            <span>TUE</span>
+            <input type="number" id="tue" min="0" max="15" value="5" />
+          </div>
+          <div class="day-box">
+            <span>WED</span>
+            <input type="number" id="wed" min="0" max="15" value="6" />
+          </div>
+          <div class="day-box">
+            <span>THU</span>
+            <input type="number" id="thu" min="0" max="15" value="4" />
+          </div>
+          <div class="day-box">
+            <span>FRI</span>
+            <input type="number" id="fri" min="0" max="15" value="5" />
+          </div>
+          <div class="day-box">
+            <span>SAT</span>
+            <input type="number" id="sat" min="0" max="15" value="0" />
+          </div>
+        </div>
+
+        <div class="grid-2 no-margin">
+          <div class="form-group">
+            <label for="holidayFrom">Holiday From Date</label>
+            <input type="date" id="holidayFrom" />
+          </div>
+          <div class="form-group">
+            <label for="holidayTo">Holiday To Date</label>
+            <input type="date" id="holidayTo" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Subject-Wise Tracker Card -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">📚 Subject-Wise Tracker (Optional)</div>
+        </div>
+
+        <div class="subject-header">
+          <span>Subject Name</span>
+          <span>Attended</span>
+          <span>Conducted</span>
+        </div>
+
+        <div class="subject-row">
+          <input type="text" class="sub-name" placeholder="Subject 1" value="Programming" />
+          <input type="number" class="sub-att" min="0" placeholder="Att" value="24" />
+          <input type="number" class="sub-cond" min="0" placeholder="Cond" value="28" />
+        </div>
+        <div class="subject-row">
+          <input type="text" class="sub-name" placeholder="Subject 2" value="Mathematics" />
+          <input type="number" class="sub-att" min="0" placeholder="Att" value="20" />
+          <input type="number" class="sub-cond" min="0" placeholder="Cond" value="28" />
+        </div>
+        <div class="subject-row">
+          <input type="text" class="sub-name" placeholder="Subject 3" value="Physics Lab" />
+          <input type="number" class="sub-att" min="0" placeholder="Att" value="12" />
+          <input type="number" class="sub-cond" min="0" placeholder="Cond" value="14" />
+        </div>
+        <div class="subject-row no-margin">
+          <input type="text" class="sub-name" placeholder="Subject 4" value="" />
+          <input type="number" class="sub-att" min="0" placeholder="Att" value="" />
+          <input type="number" class="sub-cond" min="0" placeholder="Cond" value="" />
+        </div>
+      </section>
+
+      <button type="button" class="btn-primary" onclick="analyzeAndSave()">✨ Analyze &amp; Save Profile</button>
+    </div>
+
+    <!-- Right Column -->
+    <div class="column">
+      <!-- Initial Placeholder State (Matches your new screenshot) -->
+      <section class="card placeholder-card" id="placeholderCard">
+        <div class="placeholder-icon">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+            <path d="M8 7h6"/>
+            <path d="M8 11h8"/>
+          </svg>
+        </div>
+        <h2>Your Smart Student Dashboard</h2>
+        <p>
+          Enter your current classes, weekly timetable, and optional <strong>Holiday From Date &rarr; To Date</strong> on the left to see what your percentage will be after your holiday.
+        </p>
+      </section>
+
+      <!-- Analyzed Results Container (Hidden until Analyze & Save is clicked) -->
+      <div id="resultsContainer" class="column hidden">
+        <!-- Overall Standing Card -->
+        <section class="card standing-card" id="standingCard">
+          <div class="card-header compact">
+            <span class="muted-label">Overall Standing</span>
+            <span class="status-pill status-danger" id="statusBadge">⚠️ Detention Risk</span>
+          </div>
+
+          <div class="big-percentage" id="overallPercent">60.71%</div>
+
+          <div class="progress-track">
+            <div class="progress-fill" id="progressBar"></div>
+          </div>
+
+          <div class="standing-subtext" id="standingMessage">
+            Recovery: Attend <strong>16 classes</strong> in a row to reach 75.0%.
+          </div>
+
+          <div class="holiday-box" id="holidayResult"></div>
+        </section>
+
+        <!-- Subject-Wise Danger Radar Card -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title">🚨 Subject-Wise Danger Radar</div>
+          </div>
+
+          <div class="radar-list" id="radarList"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
